@@ -1,0 +1,17 @@
+--===============2521702492343980833==
+
+
+Content-Type: text/plain
+MIME-Version: 1.0
+Content-disposition: form-data; name="request-json"
+
+{"publicly_visible": "n", "allow_modifications": "d", "session": "ueap3qwxnckj356ceu5mymnbbkqonzfg", "allow_commercial_use": "n"}
+
+
+-===============2521702492343980833==
+Content-Type: application/octet-stream
+MIME-Version: 1.0
+Content-disposition: form-data; name="file"; filename="ngc772.txt"
+
+
+--===============2521702492343980833==--

@@ -1,0 +1,63 @@
+================================================================================
+GROUP EXPORT CHANGES - Palomar1 Hierarchical Reduction Scripts
+================================================================================
+
+MODIFIED FILES:
+1. reduce_Palomar1_B_band_split.py
+2. reduce_Palomar1_V_band_split.py
+
+CHANGES SUMMARY:
+Both scripts now export intermediate group results to FITS files for quality control and analysis.
+
+EXPORT STRUCTURE:
+Each group processing now saves 2 FITS files:
+- group{N}_stacked_image_sigma_clipped.fits  (sigma-clipped average)
+- group{N}_stacked_image_median.fits         (median combination)
+
+Where N = 1, 2, or 3 for the three groups.
+
+OUTPUT FILES PER REDUCTION:
+For a dataset with 18 files split into 3 groups (6 files each):
+
+Intermediate Group Results (NEW):
+  ├── group1_stacked_image_sigma_clipped.fits
+  ├── group1_stacked_image_median.fits
+  ├── group2_stacked_image_sigma_clipped.fits
+  ├── group2_stacked_image_median.fits
+  ├── group3_stacked_image_sigma_clipped.fits
+  └── group3_stacked_image_median.fits
+
+Final Combined Results (EXISTING):
+  ├── stacked_image_sigma_clipped.fits (average of 3 group sigma-clipped results)
+  └── stacked_image_median.fits        (average of 3 group median results)
+
+EXAMPLE OUTPUT DIRECTORY STRUCTURE:
+/Users/mikako/work/teaching/2026_ObsTech/LCO/data/Palomar1/reduced/0p4m_B_2026-12-09/
+  ├── [18 original FITS files from source]
+  ├── group1_stacked_image_sigma_clipped.fits
+  ├── group1_stacked_image_median.fits
+  ├── group2_stacked_image_sigma_clipped.fits
+  ├── group2_stacked_image_median.fits
+  ├── group3_stacked_image_sigma_clipped.fits
+  ├── group3_stacked_image_median.fits
+  ├── stacked_image_sigma_clipped.fits
+  └── stacked_image_median.fits
+
+IMPLEMENTATION DETAILS:
+- Group results are saved AFTER each group is processed
+- Proper FITS headers included with HISTORY entries
+- Files saved with overwrite=True to allow re-runs
+- Group metadata stored in header: group number, processing method, file count
+- Memory is cleared after each group is saved (del group{N}_hdu)
+
+BENEFITS:
+1. Quality control: Inspect individual group results before final average
+2. Debugging: Track processing at each hierarchical level
+3. Alternative analyses: Use group results directly if final average is suboptimal
+4. Data verification: Confirm proper WCS projection and sigma-clipping per group
+
+BACKWARD COMPATIBILITY:
+- Final combined images (stacked_image_*.fits) remain unchanged
+- Existing analysis scripts can use final results as before
+- Group files are additional output, not replacement
+

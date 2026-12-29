@@ -1,0 +1,151 @@
+================================================================================
+NGC 772 DATA REDUCTION - QUICK START GUIDE
+================================================================================
+
+WHAT WAS REDUCED:
+  ✓ 2021-01-23: 5 frames (ip filter, kb92) → 57.2 min total exposure
+  ✓ 2021-02-04: 5 frames (zs filter, kb92) → 57.2 min total exposure
+  ✓ 2021-02-05: 5 frames (w filter, kb27) → 58.0 min total exposure
+
+RESULTS LOCATION:
+  /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/reduced/
+
+OUTPUT FILES:
+  2021-01-23/combined_2021-01-23_ip_kb92_sigma_clipped_avg.fits (47.6 MB)
+  2021-02-04/combined_2021-02-04_zs_kb92_sigma_clipped_avg.fits (47.6 MB)
+  2021-02-05/combined_2021-02-05_w_kb27_sigma_clipped_avg.fits (47.6 MB)
+
+================================================================================
+REDUCTION PROCESS (3 STEPS)
+================================================================================
+
+1. WCS PROJECTION
+   → Aligns jittered frames to common astrometric reference
+   → Preserves accurate World Coordinate System information
+   → Accounts for telescope pointing variations
+
+2. SIGMA-CLIPPING  
+   → Low threshold: 2σ (remove faint outliers)
+   → High threshold: 10σ (remove cosmic ray spikes)
+   → Optimized for LCO jitter observations
+
+3. AVERAGE COMBINATION
+   → Computes weighted average of clipped pixels
+   → √N improvement in signal-to-noise ratio
+   → Better photometric accuracy than median
+
+================================================================================
+VERIFY RESULTS
+================================================================================
+
+Check header metadata:
+  python3 << 'EOF'
+  from astropy.io import fits
+  fits_file = '/Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/reduced/2021-01-23/combined_2021-01-23_ip_kb92_sigma_clipped_avg.fits'
+  with fits.open(fits_file) as hdul:
+      print(f"Filter: {hdul[0].header.get('FILTER')}")
+      print(f"Combined frames: {hdul[0].header.get('NCOMBINE')}")
+      print(f"Total exposure: {hdul[0].header.get('EXPTIME')} sec")
+      print(f"Image size: {hdul[0].data.shape}")
+  EOF
+
+Display image:
+  python3 << 'EOF'
+  from astropy.io import fits
+  import matplotlib.pyplot as plt
+  fits_file = '/Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/reduced/2021-01-23/combined_2021-01-23_ip_kb92_sigma_clipped_avg.fits'
+  with fits.open(fits_file) as hdul:
+      plt.imshow(hdul[0].data, origin='lower', cmap='gray')
+      plt.colorbar(label='ADU')
+      plt.title('NGC 772 - Reduced Image')
+      plt.show()
+  EOF
+
+================================================================================
+PROCESS NEW OBSERVATIONS
+================================================================================
+
+To reduce additional NGC 772 data:
+
+1. Edit reduce_NGC772.py and add entry to files_to_reduce dictionary:
+
+   files_to_reduce = {
+       'YYYY-MM-DD_filter_code': {
+           'date': 'YYYY-MM-DD',
+           'filter': 'filter_name',
+           'code': 'code',
+           'files': [
+               'filename1.fits',
+               'filename2.fits',
+               'filename3.fits',
+               'filename4.fits',
+               'filename5.fits',
+           ],
+       },
+   }
+
+2. Run the script:
+   
+   cd /Users/mikako/python/mikako/ObsTech/LCO_2026
+   python reduce_NGC772.py
+
+3. Check output in:
+   /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/reduced/
+
+================================================================================
+DOCUMENTATION
+================================================================================
+
+Detailed Process:
+  /Users/mikako/python/mikako/ObsTech/LCO_2026/REDUCTION_PROCESS_DOCUMENTATION.md
+
+Reduction Summary:
+  /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/REDUCTION_SUMMARY.txt
+
+Reduction Script:
+  /Users/mikako/python/mikako/ObsTech/LCO_2026/reduce_NGC772.py
+
+================================================================================
+KEY METADATA IN REDUCED IMAGES
+================================================================================
+
+Each FITS file includes:
+  NCOMBINE = 5                # Number of frames combined
+  EXPTIME = 3431.46           # Total exposure time (seconds)
+  REDFILT = 'ip'              # Filter name from FITS header
+  REDFCOD = 'kb92'            # Filter code from filename
+  HISTORY = Sigma-clipped average combination...
+  HISTORY = WCS projection applied...
+  HISTORY = Sigma-clipping: low_thresh=2 sigma, high_thresh=10 sigma
+
+================================================================================
+ADVANTAGES OVER PREVIOUS MEDIAN COMBINATION
+================================================================================
+
+✓ WCS-based alignment instead of pixel-by-pixel shifting
+✓ Aggressive cosmic ray removal (10σ upper threshold)
+✓ Average combination for better photometry
+✓ Proper astrometric information preserved
+✓ Professional-grade astronomical data reduction
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+If reduction fails:
+  1. Check that source directory exists:
+     ls /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/all_data/
+
+  2. Verify FITS file names match exactly in files_to_reduce dictionary
+
+  3. Check dependencies installed:
+     python3 -c "import ccdproc; import astropy; print('OK')"
+
+  4. Check disk space:
+     df -h /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/
+
+For questions, refer to REDUCTION_PROCESS_DOCUMENTATION.md
+
+================================================================================
+Created: December 8, 2024
+Based on: jitter_NGC772.py methodology

@@ -1,0 +1,393 @@
+\documentclass[11pt,a4paper,twocolumn]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\usepackage{amsmath, amssymb}
+
+\usepackage[margin=1.8cm]{geometry} 
+\setlength{\columnsep}{0.6cm}
+
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{float}
+
+\title{\textbf{A photometric classification of HAT-P-43b offering key insights into the formation and migration history of a Hot Jupiter}} 
+
+\author{Rhys D. McCulloch c21030975 \\ \small Cardiff University, School of Physics and Astronomy}
+
+\date{}
+
+\begin{document}
+
+\twocolumn[
+\maketitle
+
+\small \textbf{Word Count: 3199}
+
+\begin{abstract}
+The proximity of hot Jupiters to their host stars remains one of the most significant mysteries surrounding planetary formation. This investigation aims to uncover the formation and migration history of the extrasolar planet HAT-P-43b by deriving its physical and orbital properties through ground-based photometry. Photometric data were acquired from the Las Cumbres Observatory (LCO) network, and with the use of differential photometry and 6 comparison stars, the planet's fundamental properties were derived. Through propagating the instrumental uncertainties of the raw flux, each derived value yielded an error ensuring statistical rigor. The analysis derived an average planetary radius of $R_p = 1.38 \pm 0.07 \, R_J$, and an orbital semi-major axis of $a = 0.053 \pm 0.006 \, \text{AU}$. Through using adopted values from Boisse et al. (2013) for the radial velocity semi-amplitude, the planetary mass was found to be $M_p = 0.73 \pm 0.08 \, M_J$. Resulting in a bulk density of $\rho = 367.3 \pm 67.4 \, \text{kg/m}^3$, this reveals a highly inflated, 'puffy', low-density composition. These results are consistent with the hypothesis that the planet may have formed beyond the snow line and subsequently underwent a large-scale migration to its current orbit. 
+\end{abstract}
+\vspace{0.5cm}
+]
+
+\section{Introduction}
+
+\subsection{Context}
+Discovering and researching extrasolar planets are fundamental in understanding planetary evolution and formation throughout the Universe. \\
+Historically, formation models like core accretion (Pollack et al., 1996) predicted that massive gas giants, like Jupiter, could only form from beyond the 'snow line', leaving only smaller, rocky planets to form closer to the system's star, much like our own Solar System. As such, the idea of inflated 'hot Jupiters', gigantic gas planets orbiting extremely close to their host-star is a direct violation of this prediction.
+The discovery of the exoplanet 51 Pegasi b (Mayor and Queloz, 1995) in 1995 proved this prediction wrong, introducing the exoplanet classification of a 'Hot-Jupiter'. \\
+This challenges the standard model of core-accretion, suggesting that while the planets themselves form beyond the snow line it then undergoes a large-scale orbital migration to achieve such an orbit. The exact method of migration remains highly debated, with three primary hypotheses (Temmink and Snellen, 2023) being disk migration, high-eccentricity tidal migration or that the planets form \textit{in situ}. Being able to differentiate between each migration theory requires a significant sample size of different planetary observations, using a plethora of techniques to discover precise parameters from each planet. One such observational technique, especially useful for the detection of hot Jupiters, is differential transit-photometry. The target of this investigation HAT-P-43b (Boisse et al., 2013) is one such exoplanet categorised as a hot-Jupiter. 
+\\
+\\
+This investigation utilises  photometric data acquired from the Las Cumbres Observatory (LCO) to extract the transit light curves of HAT-P-43b. The objective is to derive the system’s orbital and physical parameters through a combination of photometry and radial velocity analysis to calculate a bulk density and infer the planet's composition. It is expected that HAT-P-43b, given its classification as a hot Jupiter will exhibit a bulk density significantly lower than that of Jupiter. This would consequently indicate an inflated atmosphere, due to the planets close proximity to its host star, and would support the theory of a large-scale migration from outer in the protoplanetary disk. 
+
+\subsection{Scientific Background}
+\subsubsection{Transit photometry}
+Observations using ground-based photometry are heavily subjected to environmental and atmospheric interference, in addition to instrumental noise. To minimise this interference, and collect the most accurate data from the observation, differential photometry is employed.\\ This technique measures the flux of the target star and compares it with several other stable comparison stars within the same field of view. As such, any common sources of interference, such as changing airmass, are therefore divided out yielding a relative normalised light curve.\\
+When an exoplanet crosses between it's star and the observer's line of sight, it blocks a small fraction of the stellar light. This fractional drop is the relative flux, and is defined by the transit depth, \textit{d}. \\
+This depth is simply defined as the ratio of the planet's cross sectional area to the star's, and therefore as the pi components cancel, the depth is simply given by the ratio of radii of the planet to the star squared, \\
+\begin{equation}
+    d = \frac{{R_p}^2}{{R_\star}^2}
+\end{equation}
+Rearranging this equation provides a direct relationship used to derive the planetary radius,
+\begin{equation}
+    R_p = R_\star \sqrt{d}
+\end{equation}
+To determine the orbital parameters such as the semi-major axis, \textit{a}, and the period, \textit{P}, strictly from the photometric data the transit duration is measured from the resulting light curves and applied to some kinematic laws.\\
+This derivation relies on two major assumptions. The first being the eccentricity of the planet's orbit being equal to zero, and therefore is moving in a perfectly circular orbit. And the second, being the orbit of the planet is directly along the equator of the star. Both of these assumptions are simplifications will introduce systemic errors in the derived properties despite being crucial for the derivation. Under these conditions, the distance the planet travels across the transit is equal to the diameter of the host-star.\\
+Assuming the planet's velocity is constant across the transit, it can be expressed as:
+\begin{equation}
+v = \frac{2R_\star}{T_{dur}}
+\end{equation}
+Whereby $2R_\star$ is the star's diameter and $T_{\mathrm{dur}}$ is the transit duration.\\
+Comparing the mass of the planet to the mass of the star, the mass of the planet is clearly negligible, therefore the system's velocity can also be approximated using Kepler's laws, 
+\begin{equation}
+    v = \sqrt{\frac{GM_\star}{a}}
+\end{equation}
+Equating these two expressions for the velocity, the semi-major axis can be isolated. 
+\begin{align*}
+    \frac{2R_\star}{T_{dur}} = \sqrt{\frac{GM_\star}{a}}
+\end{align*}
+\begin{equation}
+    a = \frac{GM_\star {T^2_{dur}}}{4R^2_\star}
+\end{equation}
+Subsequently, derived from Kepler's third law, the period can be found by
+\begin{equation}
+    P = \sqrt{\frac{4\pi^2a^3}{GM_\star}}
+\end{equation}
+
+\subsubsection{Planetary mass via radial velocity}
+As transit photometry alone cannot derive a planetary mass, radial velocity (\textit{RV}) measurements are required. As both the planet and the star orbit a common centre of mass, the star performs a periodic Doppler shift. The semi-amplitude of the star's radial velocity, \textit{K}, can be observed.  
+The relationship between the stellar velocity and planetary velocity, due to the conservation of momentum, can be described as 
+\begin{align*}
+    M_\star v_\star = M_p v_p
+\end{align*}
+whereby the star's velocity is 
+\begin{align*}
+v_\star = \frac{2\pi a_\star}{P}
+\end{align*}
+\textit{a}, is the distance to the centre of mass of the star-planet system from the star.\\
+The observed semi-amplitude is then the line-of-sight component of the velocity.
+\begin{equation}
+    K = v_\star sin(i) = \frac{2\pi a_\star }{P}sin(i)
+\end{equation}
+Assuming {$M_\star$} >> {$M_p$}, {$a_\star$} relates to the semi major axis by 
+\begin{align*}
+    a_\star = a \frac{M_p}{M_\star}
+\end{align*}
+Additionally, substituting the semi-major axis from Kepler's third law and rearranging, the planetary mass , at a given inclination \textit{i}, yields:
+\begin{equation}
+    M_p sin(i) = \frac{KM^{\frac{2}{3}}_\star P^{\frac{1}{3}}}{(2\pi G)^{\frac{1}{3}}}
+\end{equation}
+As the exoplanet's orbital plane must be viewed from an edge-on view from Earth, the inclination angle must be $90^\circ$, meaning sin\textit{i} $\approx$ 1.\\
+This simplifies the mass to:
+\begin{equation}
+    M_p = \frac{KM^{\frac{2}{3}}_\star P^{\frac{1}{3}}}{(2\pi G)^{\frac{1}{3}}}
+\end{equation}
+
+\section{Experimental Procedure}
+\subsection{Data Acquisition and reduction}
+The photometric observations of the star system containing HAT-P-43 were acquired through the global telescope network Las Cumbres Observatory (LCO). The dataset comprised of a series of 258 sequential exposures, each with an exposure time of 60s, during the transit event. This exposure time was used to maintain a high signal-to-noise ratio while using a 0.4m aperture telescope.
+Towards the end of the observation window an approaching sunrise introduced a significant increase in the sky illumination resulting in a degradation of the signal-to-noise ratio in the final exposures.
+The observations were performed using a V-band filter. Despite near infrared filters being preferred for exoplanet detection, as to improve the contrast ratio, the V-band was chosen for the precise measurements in the visible spectrum.\\
+The data reduction and aperture photometry were performed using the Graphical Astronomy and Image Analysis software (GAIA). HAT-P-43b, being the primary target, was identified within the field of view by establishing its Right Ascension (RA) and Declination (Dec) coordinates and cross-referencing within the software. To perform the differential photometry, six additional photometrically stable comparison stars were chosen from within the same field of view. The coordinates of each star are detailed in \textbf{Table 1}.
+
+\begin{table}[h]
+\centering
+\caption{Celestial coordinates (J2000) for the target star, HAT-P-43, and six comparison stars}
+\begin{tabular}{lcc}
+\hline
+\textbf{Star Designation} & \textbf{RA} & \textbf{Dec} \\ 
+\hline
+Target (HAT-P-43) & 08:35:42.175 & +10:12:23.92 \\
+Calibration 1 & 08:35:15.059 & +10:15:20.43 \\
+Calibration 2 & 08:35:32.312 & +10:26:26.07 \\
+Calibration 3 & 08:36:05.524 & +10:13:28.88 \\
+Calibration 4 & 08:35:46.338 & +10:23:51.01 \\
+Calibration 5 & 08:36:05.653 & +10:19:53.91 \\
+Calibration 6 & 08:35:41.165 & +10:00:16.08 \\
+\hline
+\end{tabular}
+\end{table}
+
+\noindent To extract the flux from each star, circular apertures were applied to the target and comparison stars. To prevent any systematic errors due to varying aperture sizes, the apertures were rigidly defined and read consistently across the 258 images. 
+The flux counts calculated from the apertures include the sky background subtraction, resulting in reducing the light pollution in each exposure.
+
+\subsection{Measurements}
+Extracting the flux data taken from the target star and comparison stars were exported and read into Python for analysis. To render atmospheric and instrumental noise redundant, the relative flux was calculated by dividing the target star's flux by each of the comparison stars flux across each exposure.\\
+To ensure the stability of the chosen comparison stars, calibration curves were generated by dividing the flux of an individual calibration star by another. Subsequently, normalised light-curves of HAT-P-43 were made, setting the non-transit baseline flux to 1.\\
+As a result of the light curves, the observable parameters were found: The transit depth, \textit{d}, and the transit duration, \textit{$T_{\mathrm{dur}}$}. Subsequently, these values were applied to the equations derived in Section 1.2 to calculate the planetary radius, \textit{$R_{\mathrm{p}}$}, the semi-major axis, \textit{a}, and the orbital period, \textit{P}. Previously derived values for these parameters, in addition to both the stellar radius and mass, alongside their errors, were adopted from Boisse et al. (2013).\\
+In addition to the stellar properties, the radial velocity semi-amplitude, \textit{K}, was taken from Boisse et al. (2013) and combined with the observationally derived period to derive the planetary mass. Consequently, the bulk density, $\rho$, of the exoplanet HAT-P-43b was calculated providing the necessary parameters to infer the planet's composition.  
+
+\section{Results and Discussion}
+\subsection{Presentation of results}
+To asses the relative stability of the chosen comparison stars, calibration curves were generated comparing the fluxes of the different stars. \textbf{Figure 1} presents a sample of the stability analysis, demonstrating the two extremes of stability against instability. \\
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\columnwidth]{cali curveboth.png}
+    \caption{Relative flux stability curves for comparison stars 1 and 3 (top panel), and stars 6 and 1 (bottom panel)}
+    \label{fig:flux_stability}
+\end{figure}
+
+The top panel showcases a highly stable baseline between comparison stars 1 and 3, which is representative of the majority of the selected stars. Conversely, the bottom panel, highlights a photometric error whereby an instability in comparison star 6 reveals itself. 
+
+Comparison star 6 exhibits a slightly larger variation in raw flux, caused by an error in the aperture tracking the comparison star, most likely due to a nearby brighter star infringing on the measurements. This anomaly demonstrates the importance of using multiple comparison stars to maintain a reliable and stable baseline. \\
+After confirming the calibration baseline in \textbf{Figure 1}, six normalised light curves for HAT-P-43 were generated. Each light curve being produced from the ratio of the target to each comparison star. A representative example of these light curves, demonstrating the quality of the transit-fit against Calibration Star 1, is shown in \textbf{Figure 2}. The complete set of all six light curves is available in \textbf{Appendix A}.
+
+\begin{figure}[h]
+    \centering
+    % Ensure this filename matches what you saved the single plot as
+    \includegraphics[width=\columnwidth]{single_plot_cali_1.png} 
+    \caption{Representative normalised light curve and residual plot for HAT-P-43b, derived using Calibration Star 1.}
+    \label{fig:single_lc}
+\end{figure}
+
+These light curves present a clear transit event, across all six baselines despite the slightly increased noise from the sixth comparison star. The plotted error bars were propagated using the direct instrumental uncertainties taken from the raw flux extracted by GAIA. The accompanying residual plots, shown beneath each light curve, demonstrates the quality of the transit-fit. The random scatter around the zero-baseline confirms that the trapezoidal model accurately captures the transit event, and as such the differential photometry mitigated the majority of the atmospheric and instrumental noise. 
+
+To extract the parameters from each individual light curve, a piecewise trapezoidal transit model was fitted to each light curve. Using the parameters: Time of mid-transit, transit duration, ingress/egress duration, and transit depth the model can approximate the transit. As such, the model simultaneously measures the transit depth and total duration which were then subsequently used to derive the planetary properties such as radius, semi-major axis and orbital period. These parameters are detailed in \textbf{Table 2}, with their associated errors, across each comparison star.
+
+\begin{table}[h] % Changed to single-column table and [h] for "here"
+    \centering 
+    \caption{Derived parameters for HAT-P-43b extracted from each light curve for HAT-P-43, including uncertainties, with the orbital period values being converted to days and semi-major axis in AU.}
+    \vspace{0.2cm}
+    
+    % This shrinks the table to perfectly fit the width of one column
+    \resizebox{\columnwidth}{!}{
+        \begin{tabular}{lccccc}
+        \hline
+        \textbf{index} & \textbf{Transit Depth} & \textbf{Duration (hr)} & \textbf{Radius ($R_J$)} & \textbf{Period (days)} & \textbf{$a$ (AU)} \\
+        \hline
+        1 & $0.0154 \pm 0.0015$ & $3.26 \pm 0.17$ & $1.36 \pm 0.07$ & $4.5 \pm 0.8$ & $0.055 \pm 0.007$ \\
+        2 & $0.0190 \pm 0.0024$ & $3.35 \pm 0.18$ & $1.51 \pm 0.09$ & $4.9 \pm 1.0$ & $0.058 \pm 0.008$ \\
+        3 & $0.0148 \pm 0.0016$ & $3.23 \pm 0.17$ & $1.34 \pm 0.07$ & $4.4 \pm 0.9$ & $0.054 \pm 0.007$ \\
+        4 & $0.0152 \pm 0.0013$ & $3.01 \pm 0.08$ & $1.35 \pm 0.06$ & $3.6 \pm 0.5$ & $0.047 \pm 0.004$ \\
+        5 & $0.0151 \pm 0.0011$ & $3.03 \pm 0.09$ & $1.35 \pm 0.05$ & $3.6 \pm 0.5$ & $0.048 \pm 0.004$ \\
+        6 & $0.0158 \pm 0.0013$ & $3.21 \pm 0.14$ & $1.38 \pm 0.06$ & $4.4 \pm 0.7$ & $0.053 \pm 0.006$ \\
+        \hline
+        \end{tabular}
+    }
+    \label{tab:derived_parameters}
+\end{table}
+
+\subsection{Analysis}
+To establish the definitive properties of the HAT-P-43 system, each parameter derived from the light curves, detailed in \textbf{Table 2}, was averaged. This yielded a final transit depth of 0.0158 ± 0.0012 and transit duration of 3.215 ± 0.132 hours. The errors for both these values are propagated in full, detailed in the error appendix. \\
+Combining the values for the transit depth with the adopted value for the stellar radius from Boisse et al, (2013) with \textbf{Equation 2}, derives the planetary radius. The averaged value yields $R_p$ = 1.381 ± 0.069 $R_J$ The resulting error in the radius, is then given by\\
+\begin{equation*}
+    \sigma_{R_p} = R_p\sqrt{(\frac{\sigma_{R_\star}}{R_\star})^2 + (\frac{\sigma_d}{2d})^2}
+\end{equation*}
+(See error appendix for full derivation.)\\
+This derived radius is consistent with one standard deviation of the discovered values from Boisse et al. (2013). As the derivation for the radius exclusively relies on the observational depth of the transit fit, rather than the transit duration, its immune to the majority of the incurred error due to previous assumptions being redundant for the derivation.
+\\
+\\
+From \textbf{Equations 5} and \textbf{6}, definite values alongside their errors can be derived as $a$ = 0.053 ± 0.006 AU and $P$ = 4.35 ± 0.71 days. The uncertainties for both of these values are respectively given by
+
+\begin{equation*}
+\sigma_a = a \sqrt{ \left(\frac{\sigma_{M_\star}}{M_\star}\right)^2 + 4\left(\frac{\sigma_{T_{dur}}}{T_{dur}}\right)^2 + 4\left(\frac{\sigma_{R_\star}}{R_\star}\right)^2 }
+\end{equation*}
+\\
+and,
+\\
+\begin{equation*}
+    \sigma_P = P \sqrt{ \frac{9}{4} \left( \frac{\sigma_a}{a} \right)^2 + \frac{1}{4} \left( \frac{\sigma_{M_\star}}{M_\star} \right)^2 }
+\end{equation*}
+(Full derivations shown in error appendix)
+\\
+
+Whilst the semi-major axis aligns closely with the expected values, the derived period deviates significantly from the literature values taken from Boisse et al, (2013) of 3.332687 ± 0.000015 days. This discrepancy is a direct result of the systematic errors introduced by assumptions made in Section 1.2.1. These assumptions affect the systematic errors to varying degrees, with the least offensive being a circular orbit, and the most being that the planet transits directly along the stellar equator. The second assumption is the most egregious as if it were the case that the planet would be traveling either higher or lower, the maximum travel distance would reduce. Consequently, by assuming the maximum travel of $2R_\star$, the orbital velocity required for both the semi-major axis and orbital period is lowered and therefore mathematically increasing both $a$, and $P$. To avoid this very significant source of error in the future, the period should be observed through measuring the transit over multiple, consecutive events and therefore calculating the time between event epochs rather than relying solely on the kinematics to derive the orbital period.
+\\
+To determine the mass of the planet, a value for the semi-amplitude of the star was adopted. Using $K = 87.7 \pm 7.7 ms^{-1}$ from Boisse et al. (2013), with \textbf{Equation 9}, and using the observationally acquired period, the mass can be derived as $M_p = 0.73 \pm 0.08 M_J$. With an accompanying error of \\
+\begin{equation*}
+    \sigma_{M_p} = M_p \sqrt{ \left(\frac{\sigma_K}{K}\right)^2 + \frac{4}{9}\left(\frac{\sigma_{M_\star}}{M_\star}\right)^2 + \frac{1}{9}\left(\frac{\sigma_P}{P}\right)^2 }
+\end{equation*}
+\\
+This mass is slightly higher than the published value of 0.662 ± 0.060 $M_J$. As noted above, this is again a direct consequence of the systematic error caused by the derivation of the period. As the mass is directly proportional to the period ($M_P \propto P^\frac{1}{3}$). Using the published value for the period of 3.33 days, the mass derived in \textbf{Equation 9} is precisely the published value by Boisse et al. (2013), proving the discrepancy in the mass is entirely due to the kinematic errors and assumptions.
+\\
+Assuming the planet can be approximated to a sphere, a bulk density can finally be calculated, by the ratio of mass to volume of the planet. With a volume of $V = \frac{4}{3}\pi R^2_p$, the density is $\rho = 367.3 \pm 67.4 kgm^{-3}$. With an uncertainty of \\
+\begin{equation*}
+    \sigma_\rho = \rho \sqrt{ \left( \frac{\sigma_{M_p}}{M_p} \right)^2 + 9 \left( \frac{\sigma_{R_p}}{R_p} \right)^2 }
+\end{equation*}
+(See Error appendix for full derivation)
+\\
+\\
+Despite the inflated calculated mass, this density strongly conforms with the published density of 390 ± 50 $kgm^{-3}$. This conformity is most likely because the volume scales with the derived radius ($V \propto R^3_P$), which dominates the error in the density.\\
+Comparing each derived value of the planetary radius, mass and bulk density, confirms without question the classification of the planet as a gas giant. Coupled with the derived value for the semi-major axis, the planet HAT-P-43b is undoubtedly a hot-Jupiter.\\
+This incredibly low density acts as a major indicator not only of its composition but also its evolutionary history.
+According to the core accretion model, detailed in Piso and Youdin, (2014), the minimum mass required to form a gas giant is roughly $10M_\oplus$. Such a mass can only condense beyond the snow line, where enough solid material is present. Consequently, the presence of HAT-P-43b at such a close proximity of 0.053 AU greatly supports the hypothesis that similarly massive gas giants form beyond the snow line and somehow migrate closer to their host stars, and as a result of the intense solar radiation inflate to greater radii.
+\\
+\textbf{Table 3} below details a summary of the final derived results, in addition to each adopted value taken from Boisse et al. (2013).
+
+\begin{table}[H] % The capital H strips its ability to float. It stays EXACTLY here.
+\centering
+\caption{Physical and orbital parameters for the HAT-P-43 system. Subheadings distinguish between literature values used for calculations and parameters derived in this report.}
+\vspace{0.2cm}
+\begin{tabular}{lc}
+\hline
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+\textit{Adopted Literature Values} & \\
+Stellar Mass $M_\star$ ($M_\odot$) & $1.048^{+0.031}_{-0.042}$ \\
+Stellar Radius $R_\star$ ($R_\odot$) & $1.103^{+0.041}_{-0.021}$ \\
+RV Semi-amplitude $K$ (m/s) & $87.7 \pm 7.7$ \\
+\hline
+\textit{Derived Values} & \\
+Transit Depth $d$ & $0.0158 \pm 0.0012$ \\
+Duration $T_{\mathrm{dur}}$ (h) & $3.21 \pm 0.13$ \\
+Orbital Period $P$ (d) & $4.35 \pm 0.71$ \\
+Semi-major Axis $a$ (AU) & $0.053 \pm 0.006$ \\
+Planetary Radius $R_{\mathrm{p}}$ ($R_J$) & $1.38 \pm 0.07$ \\
+Planetary Mass $M_{\mathrm{p}}$ ($M_J$) & $0.73 \pm 0.08$ \\
+Bulk Density $\rho$ (kg/m$^3$) & $367.3 \pm 67.4$ \\
+\hline
+\end{tabular}
+\label{tab:final_summary}
+\end{table}
+
+\section{Conclusion}
+This investigation successfully characterised the physical and orbital properties of the extrasolar planet HAT-P-43b using ground-based photometric data taken by the LCO network. By generating 6 individual light curves based off of the raw flux counts of the host-star, and averaging the results, a final planetary radius of $R_p = 1.381 \pm 0.069 R_J$ and a mass of $M_p = 0.73 \pm 0.08 M_J$ were established. Both of these are in close agreement with the values derived in Boisse et al. (2013). 
+\\
+A resulting bulk density of $\rho = 367.3 \pm 67.4 kgm^{-3}$ unquestionably confirms that the exoplanet HAT-P-43b is indeed a gas giant that is highly inflated. This inflation, caused by the planets extreme proximity to its host star ($a = 0.053 \pm 0.006 AU$), fully characterises the exoplanet as a hot-Jupiter.
+\\
+The parameters derived in this investigation provide significant evidence to support the formation theory that planets of this size and composition form further out in the solar systems protoplanetary disk, and undergo a large-scale migration. The core-accretion model further corroborates this as the presence of enough massive material to form a planet such as HAT-P-43b is only present beyond the snow line. 
+As such, it is likely the case that HAT-P-43b also formed in the outer regions of the HAT-P-43 solar system and underwent an inward migration possibly caused by gravitational scattering or other planet interactions.
+\\
+To improve upon these findings, future observations should aim to capture multiple consecutive transits to eliminate the systemic errors from the kinematics. 
+Additionally, further observations such as spectroscopic measurements could provide vital insight into the systems composition further aiding in discovering where in the protoplanetary disk the planet may have formed.
+
+\section*{References}
+
+\begin{enumerate}
+    \item Boisse, I., Hartman, J. D., Bakos, G. Á., et al. (2013). HAT-P-42b and HAT-P-43b: Two inflated transiting hot Jupiters from the HATNet Survey. \textit{Astronomy \& Astrophysics}, 558, A86.
+
+    \item Mayor, M., \& Queloz, D. (1995). A Jupiter-mass companion to a solar-type star. \textit{Nature}, 378(6555), 355–359.
+
+    \item Piso, A.-M. A., \& Youdin, A. N. (2014). On the Minimum Core Mass for Giant Planet Formation at Wide Separations. \textit{The Astrophysical Journal}, 786, 21.
+
+    \item Pollack, J. B., Hubickyj, O., Bodenheimer, P., et al. (1996). Formation of the Giant Planets by Concurrent Accretion of Solids and Gas. \textit{Icarus}, 124(1), 62–85.
+
+    \item Temmink, M., \& Snellen, I. A. G. (2023). The effect of stellar evolution on the presence of giant planets. \textit{Astronomy \& Astrophysics}, 670, A26.
+\end{enumerate}
+
+\newpage
+\onecolumn
+\appendix
+\section{Appendix A - Additional figures and plots}
+The following figure presents the complete set of normalised light curves and their associated residuals for HAT-P-43b, derived using all six calibration stars to ensure baseline stability.
+
+\vspace{0.5cm}
+\begin{center} % Using center instead of figure physically stops it from floating
+    \includegraphics[width=0.9\textwidth]{final_3x2_grid.png}
+    \captionof{figure}{Full set of normalized light curves and residuals for HAT-P-43b across all six comparison stars.}
+    \label{fig:appendix_grid}
+\end{center}
+
+\newpage
+\renewcommand{\theequation}{\Roman{equation}}
+\section{Appendix B - Error derivations}
+
+The uncertainties for the derived physical and orbital parameters, detailed in this report, were calculated using standard partial derivative methods. \\
+For any function $f(x, y, \dots)$, the absolute uncertainty is $\sigma_f$ and is given by
+
+\begin{equation}
+\sigma_f = \sqrt{ \left( \frac{\partial f}{\partial x} \sigma_x \right)^2 + \left( \frac{\partial f}{\partial y} \sigma_y \right)^2 + \dots }
+\end{equation}
+
+For functions of the form $Z = X^A Y^B$, this simplifies to:
+
+\begin{equation}
+\frac{\sigma_Z}{Z} = \sqrt{ \left(A \frac{\sigma_X}{X}\right)^2 + \left(B \frac{\sigma_Y}{Y}\right)^2 }
+\end{equation}
+
+\subsection{Transit Depth}
+Transit depth ($d$) is calculated from the mean flux inside the transit ($F_{in}$) and outside the transit ($F_{out}$):
+\begin{align*}
+d &= \frac{F_{out} - F_{in}}{F_{out}} = 1 - \frac{F_{in}}{F_{out}}
+\end{align*}
+Taking the partial derivatives with respect to $F_{in}$ and $F_{out}$:
+\begin{align*}
+\frac{\partial d}{\partial F_{in}} &= -\frac{1}{F_{out}} \\
+\frac{\partial d}{\partial F_{out}} &= \frac{F_{in}}{F_{out}^2}
+\end{align*}
+Applying the error formula in \textbf{Equation X}:
+\begin{align*}
+\sigma_d &= \sqrt{ \left( -\frac{1}{F_{out}} \sigma_{F_{in}} \right)^2 + \left( \frac{F_{in}}{F_{out}^2} \sigma_{F_{out}} \right)^2 }
+\end{align*}
+This yields:
+\begin{equation}
+\sigma_d = \frac{F_{in}}{F_{out}} \sqrt{ \left(\frac{\sigma_{F_{in}}}{F_{in}}\right)^2 + \left(\frac{\sigma_{F_{out}}}{F_{out}}\right)^2 }
+\end{equation}
+
+\subsection{Planetary Radius}
+The planetary radius ($R_p$) is derived from the stellar radius ($R_\star$) and the transit depth ($d$):
+\begin{align*}
+R_p &= R_\star \sqrt{d} = R_\star d^{1/2}
+\end{align*}
+From \textbf{Equation XI}, this yields an uncertainty of:
+\begin{equation}
+\sigma_{R_p} = R_p \sqrt{ \left(\frac{\sigma_{R_\star}}{R_\star}\right)^2 +  \left(\frac{\sigma_d}{2d}\right)^2 }
+\end{equation}
+
+\subsection{Semi-Major Axis}
+Assuming a circular orbit, and no error incurred by the gravitational constant ($G$), the semi-major axis ($a$) is calculated using the transit duration ($T_{dur}$), stellar mass ($M_*$), and stellar radius ($R_*$):
+\begin{align*}
+a &= \frac{G M_\star T_{dur}^2}{4 R_\star^2} \propto M_\star^1 T_{dur}^2 R_\star^{-2}
+\end{align*}
+Applying \textbf{Equation XI}:
+\begin{equation}
+\sigma_a = a \sqrt{ \left(\frac{\sigma_{M_\star}}{M_\star}\right)^2 + 4\left(\frac{\sigma_{T_{dur}}}{T_{dur}}\right)^2 + 4\left(\frac{\sigma_{R_\star}}{R_\star}\right)^2 }
+\end{equation}
+
+\subsection{Orbital Period}
+The orbital period ($P$) was derived using Kepler's Third Law from the derived semi-major axis ($a$) and stellar mass ($M_*$):
+\begin{align*}
+P &= \sqrt{ \frac{4\pi^2 a^3}{G M_\star} } \propto a^{3/2} M_\star^{-1/2}
+\end{align*}
+Using \textbf{Equation XI}:
+\begin{equation}
+\sigma_P = P \sqrt{ \frac{9}{4} \left( \frac{\sigma_a}{a} \right)^2 + \frac{1}{4} \left( \frac{\sigma_{M_\star}}{M_\star} \right)^2 }
+\end{equation}
+
+\subsection{Planetary Mass}
+The planetary mass ($M_p$) is calculated from the radial velocity semi-amplitude ($K$), stellar mass ($M_*$), and orbital period ($P$):
+\begin{align*}
+M_p &= \frac{K M_\star^{2/3} P^{1/3}}{(2\pi G)^{1/3}} \propto K^1 M_\star^{2/3} P^{1/3}
+\end{align*}
+Applying \textbf{Equation XI}:
+\begin{equation}
+\sigma_{M_p} = M_p \sqrt{ \left(\frac{\sigma_K}{K}\right)^2 + \frac{4}{9}\left(\frac{\sigma_{M_\star}}{M_\star}\right)^2 + \frac{1}{9}\left(\frac{\sigma_P}{P}\right)^2 }
+\end{equation}
+
+\subsection{Planetary Density}
+The bulk density ($\rho$) assumes a spherical volume and is derived from the planetary radius ($R_p$) and planetary mass ($M_p$):
+\begin{align*}
+\rho &= \frac{M_p}{\frac{4}{3}\pi R_p^3} \propto M_p^1 R_p^{-3}
+\end{align*}
+From \textbf{Equation XI}:
+\begin{equation}
+\sigma_\rho = \rho \sqrt{ \left( \frac{\sigma_{M_p}}{M_p} \right)^2 + 9 \left( \frac{\sigma_{R_p}}{R_p} \right)^2 }
+\end{equation}
+
+\end{document}

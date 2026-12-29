@@ -1,0 +1,185 @@
+================================================================================
+NGC 772 FITS DATA - QUICK USAGE GUIDE
+================================================================================
+
+LOCATION OF FILES:
+  Original (unsorted): /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/all_data/
+  Organized (sorted):  /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/
+
+PYTHON SCRIPTS:
+  Located in: /Users/mikako/python/mikako/ObsTech/LCO_2026/
+  - sortout_fits_files.py    (organize files)
+  - query_sorted_fits.py     (search/browse files)
+
+================================================================================
+QUICK EXAMPLES
+================================================================================
+
+1. FIND ALL FILES WITH A SPECIFIC FILTER:
+   
+   ls /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/0.4m/kb23/*/
+
+2. LIST FILES FROM A SPECIFIC DATE:
+   
+   ls /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/1.0m/fa19/2025-09-23/
+
+3. FIND ALL 2.0m OBSERVATIONS:
+   
+   find /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/2.0m -name "*.fits"
+
+4. COUNT FILES IN A FILTER:
+   
+   find /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/0.4m/kb23 -name "*.fits" | wc -l
+
+5. COPY FILES TO ANALYSIS DIRECTORY:
+   
+   cp /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/1.0m/fa19/*/* \
+      /path/to/your/analysis/
+
+================================================================================
+PYTHON EXAMPLES
+================================================================================
+
+# Read a single FITS file
+from astropy.io import fits
+
+fits_file = '/Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/0.4m/kb23/2022-11-28/coj0m403-kb23-20221128-0076-e91.fits'
+hdul = fits.open(fits_file)
+data = hdul[0].data
+header = hdul[0].header
+print(header)
+hdul.close()
+
+# Process all files in a directory
+import glob
+from astropy.io import fits
+
+fits_dir = '/Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/0.4m/kb23/2022-11-28/'
+files = glob.glob(fits_dir + '*.fits')
+
+for fits_file in sorted(files):
+    hdul = fits.open(fits_file)
+    print(f"File: {fits_file}")
+    print(f"Shape: {hdul[0].data.shape}")
+    hdul.close()
+
+================================================================================
+FILE ORGANIZATION STRUCTURE
+================================================================================
+
+sorted/
+├── 0.4m/
+│   ├── kb23/
+│   │   ├── 2019-08-10/
+│   │   │   ├── tfn0m410-kb23-20190810-0154-e91.fits
+│   │   │   ├── tfn0m410-kb23-20190810-0155-e91.fits
+│   │   │   └── tfn0m410-kb23-20190810-0156-e91.fits
+│   │   └── 2022-11-28/
+│   │       ├── coj0m403-kb23-20221128-0076-e91.fits
+│   │       ├── coj0m403-kb23-20221128-0077-e91.fits
+│   │       └── coj0m403-kb23-20221128-0078-e91.fits
+│   ├── kb24/
+│   │   └── 2021-01-11/
+│   │       └── 3 files...
+│   └── ... (22 filters total)
+│
+├── 1.0m/
+│   ├── fa12/
+│   │   ├── 2025-09-24/
+│   │   │   └── 2 files...
+│   │   └── 2025-09-29/
+│   │       └── 1 file...
+│   └── ... (12 filters total)
+│
+└── 2.0m/
+    ├── ep06/
+    │   ├── 2024-11-26/
+    │   ├── 2025-09-01/
+    │   └── ... (10 dates total)
+    └── ... (11 filters total)
+
+================================================================================
+QUICK REFERENCE
+================================================================================
+
+TELESCOPE SIZES:
+  0.4m - Small telescopes, 22 unique filters, 135 files
+  1.0m - Medium telescopes, 12 unique filters, 42 files
+  2.0m - Large telescopes, 11 unique filters, 165 files
+
+FILTER PREFIXES:
+  kb* - Broad-band filters (13 types)
+  fa* - Narrow-band filters (10 types)
+  fl* - Filter-wheel filters (3 types)
+  sq* - SDSS/Sloan filters (10 types)
+  ep*, fs* - Special filters (9 types)
+
+OBSERVATION DATES:
+  Format: YYYY-MM-DD (chronologically sorted)
+  Range: 2016-10-04 to 2026-11-07 (10 years)
+  Total: 185 unique observation dates
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Q: Can I copy the symlinks to another location?
+A: Yes! Symlinks work fine when copied. The original files remain linked.
+
+Q: Can I modify files in the sorted/ directory?
+A: Changes affect the original files in all_data/ (they're symlinked).
+   If you need to work independently, copy the actual files instead of using symlinks.
+
+Q: How do I find files from a specific night?
+A: Use the date directory structure:
+   ls /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/{0.4m,1.0m,2.0m}/*/{DATE}/
+
+Q: Can I add new files?
+A: Add to all_data/, then run sortout_fits_files.py to reorganize.
+
+Q: How much disk space is used?
+A: Symlinks use minimal space (~37 GB actual data, <1 MB for links).
+
+================================================================================
+RECOMMENDED WORKFLOWS
+================================================================================
+
+FOR MULTI-FILTER ANALYSIS:
+  1. Choose telescope size (0.4m, 1.0m, or 2.0m)
+  2. Access each filter's directory
+  3. Select specific dates or combine across dates
+
+FOR TIME-SERIES ANALYSIS:
+  1. Choose telescope and filter
+  2. Find all dates in that directory
+  3. Process chronologically
+
+FOR FILTER COMPARISON:
+  1. Choose telescope size
+  2. Access multiple filter directories (kb23, kb24, etc.)
+  3. Compare observations from same night
+
+FOR SITE COMPARISON:
+  1. Use sorted structure (site code in filename)
+  2. Compare files from different observatory sites
+  3. Analyze instrumental differences
+
+================================================================================
+DOCUMENTATION FILES
+================================================================================
+
+README.md                  - Comprehensive user guide
+ORGANIZATION_SUMMARY.txt  - Quick reference
+DETAILED_INDEX.txt        - Complete file listing
+ORGANIZATION_REPORT.txt   - Detailed statistics
+USAGE_GUIDE.txt          - This file
+
+All files located in: /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/
+
+================================================================================
+QUESTIONS?
+================================================================================
+
+Refer to the documentation files in the NGC772 directory or examine the
+sortout_fits_files.py script to understand the organization method.
+

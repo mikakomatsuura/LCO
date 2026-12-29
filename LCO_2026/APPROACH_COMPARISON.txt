@@ -1,0 +1,122 @@
+================================================================================
+APPROACH COMPARISON - Palomar1 Data Reduction
+================================================================================
+
+ORIGINAL APPROACH (without optimization)
+├─ Load 18 files into memory
+├─ WCS project within groups (6 files at a time)
+├─ Sigma-clip + combine
+└─ PROBLEM: Peak memory 39 GB → Kernel dies ✗
+
+GROUP HIERARCHICAL APPROACH (3-group split, v1)
+├─ Split 18 files into 3 groups of 6
+├─ Process each group: project, sigma-clip, combine
+├─ Reproject group results to master WCS
+├─ Save 6 group intermediate files
+├─ Combine 3 group results
+├─ Save final 2 stacked files
+├─ PROS: Reduced memory (~6 GB), intermediate group files
+└─ CONS: Complex workflow, 3 groups in memory at once during final combination
+
+INDIVIDUAL FILE REPROJECTION APPROACH (v2) ← NEW & RECOMMENDED
+├─ Define master WCS from first file
+├─ For each of 18 files:
+│  ├─ Read individual file
+│  ├─ Reproject to master WCS
+│  ├─ Save reprojected file (immediately frees memory)
+│  └─ Repeat
+├─ Read all 18 reprojected files (from disk)
+├─ Sigma-clip + combine (in memory)
+├─ Save final 2 stacked files
+├─ PROS:
+│  ✓ Minimal memory during reprojection (~300-500 MB)
+│  ✓ Simple sequential workflow
+│  ✓ Individual reprojected files available for inspection
+│  ✓ Better quality control at each step
+│  ✓ Easier to debug
+└─ CONS: Slightly more disk I/O (but negligible)
+
+================================================================================
+MEMORY USAGE COMPARISON
+================================================================================
+
+ORIGINAL (without optimization):
+  Step: Load 18 files → WCS project → Combine
+  Peak: ~39 GB ✗ FAILS
+
+v1 (3-group hierarchical):
+  Step 2: Process 6 files at a time
+    Peak: ~2 GB (per group)
+  Step 3: Combine 3 group results
+    Peak: ~6 GB (all 3 groups + final)
+  Overall Peak: ~6 GB ✓ OK but complex
+
+v2 (individual file reprojection):
+  Step 2: Reproject 1 file at a time
+    Peak per file: ~300-500 MB (sequential)
+  Step 3: Read & combine 18 reprojected
+    Peak: ~6 GB (all files for combination)
+  Overall Peak: ~6 GB ✓ OK + simpler
+
+================================================================================
+PROCESSING TIME COMPARISON
+================================================================================
+
+ORIGINAL: N/A (crashes)
+
+v1 (3-group hierarchical):
+  - 3 internal group projections (1 per group)
+  - 3 group-to-master reprojections
+  - 1 final combination
+  Total: ~15-20 min
+
+v2 (individual file reprojection):
+  - 18 individual file projections (1 per file)
+  - 1 final combination
+  Total: ~10-15 min (simpler = faster)
+
+================================================================================
+OUTPUT FILES COMPARISON
+================================================================================
+
+v1 (3-group hierarchical):
+  ├── 18 original files
+  ├── 6 group intermediate files (group1-3, sigma & median)
+  ├── 2 final stacked files (sigma & median)
+  └── Total: 26 files
+
+v2 (individual file reprojection):
+  ├── 18 original files
+  ├── 18 individual reprojected files (in reprojected_individual/)
+  ├── 2 final stacked files (sigma & median)
+  └── Total: 38 files (but organized in subdirectory)
+
+RECOMMENDATION:
+Both save similar intermediate products. v2 saves individual reprojected files
+instead of group-combined files, providing more granular quality control.
+
+================================================================================
+RECOMMENDED APPROACH: v2 (Individual File Reprojection)
+================================================================================
+
+BEST FOR:
+✓ Large datasets (18+ files)
+✓ Limited system memory
+✓ Need for detailed quality control
+✓ Preference for simpler, sequential workflows
+✓ Flexible downstream analysis (access to individual reprojected files)
+
+WORKFLOW:
+  1. python3 reduce_Palomar1_B_band_split_v2.py
+  2. python3 reduce_Palomar1_V_band_split_v2.py
+
+Each runs ~10-15 minutes, uses ~6 GB peak memory.
+
+ADVANTAGES OVER v1:
+✓ Simpler code and logic
+✓ Sequential processing (easier to monitor)
+✓ Individual file inspection capability
+✓ Better failure isolation (1 bad file doesn't block others)
+✓ Faster overall execution
+
+================================================================================

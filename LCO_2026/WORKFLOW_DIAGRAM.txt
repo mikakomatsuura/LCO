@@ -1,0 +1,188 @@
+================================================================================
+INDIVIDUAL FILE REPROJECTION - WORKFLOW DIAGRAM
+================================================================================
+
+STEP-BY-STEP VISUAL WORKFLOW
+────────────────────────────────────────────────────────────────────────────
+
+STEP 1: READ & DEFINE MASTER WCS
+┌─────────────────────────────┐
+│ Read first file             │
+│ Extract WCS header          │
+│ Define MASTER WCS           │
+└────────────┬────────────────┘
+             │
+             ↓
+        MASTER WCS
+        (from File 1)
+
+STEP 2: REPROJECT EACH FILE INDIVIDUALLY
+┌────────────────────────────────────────────────────────────────┐
+│                                                                │
+│  File 1               File 2               ...  File 18       │
+│    ↓                    ↓                       ↓              │
+│  Read            →    Read            →      Read            │
+│    ↓                    ↓                       ↓              │
+│  Reproject       →    Reproject       →      Reproject       │
+│    ↓                    ↓                       ↓              │
+│  Save reproj.    →    Save reproj.    →      Save reproj.    │
+│    ↓                    ↓                       ↓              │
+│  Clear memory    →    Clear memory    →      Clear memory    │
+│                                                                │
+│  Peak memory per file: ~300-500 MB                            │
+│  Sequential processing: ~20 sec per file × 18 = 6 min        │
+│                                                                │
+└────────┬───────────────────────────────────────────────────────┘
+         │
+         ↓
+  18 Reprojected Files
+  (all in MASTER WCS)
+  Stored in disk: reprojected_individual/
+
+STEP 3: READ REPROJECTED FILES
+┌──────────────────────────────────┐
+│ Read File 1 reprojected         │ ┐
+│ Read File 2 reprojected         │ │
+│ Read File 3 reprojected         │ │
+│ ...                             │ ├─ All in MASTER WCS
+│ Read File 18 reprojected        │ │
+│                                 │ │
+│ Peak memory: ~6 GB              │ │
+└──────────────┬──────────────────┘ ┘
+               │
+               ↓
+        18 Images
+        (All in MASTER WCS)
+
+STEP 4: SIGMA-CLIPPING & COMBINATION
+┌────────────────────────────────────┐
+│                                    │
+│  Apply Sigma-Clipping              │
+│  (2-10 sigma, func=median)         │
+│          ↓                         │
+│  Average combine                   │
+│  → stacked_image_sigma_clipped     │
+│          ↓                         │
+│  Median combine                    │
+│  → stacked_image_median            │
+│                                    │
+└────────────┬───────────────────────┘
+             │
+             ↓
+      Final Stacked Images
+      (Both in MASTER WCS)
+
+STEP 5: SAVE FINAL IMAGES
+┌────────────────────────────────────┐
+│                                    │
+│  stacked_image_sigma_clipped.fits  │
+│  stacked_image_median.fits         │
+│                                    │
+│  Location:                         │
+│  0p4m_B_2026-12-09/               │
+│                                    │
+└────────────────────────────────────┘
+
+================================================================================
+MEMORY USAGE TIMELINE
+================================================================================
+
+Memory
+(GB)      ┌─────────────────────────────────────────────────────
+  6       │                               ┌───────────────┐
+          │                               │  Combining    │
+  5       │                               │  all 18 files │
+          │                               │  Peak: 6 GB   │
+  4       │                               │               │
+          │                           ┌───┘               └───┐
+  3       │                       ┌───┤ Read reprojected files │
+          │                       │   │                       │
+  2       │                   ┌───┤   │                       │
+          │               ┌───┤   │   │                       │
+  1       │   ┌─────────┐ │ ┌─┴───┴───┴───────────────────────┘
+          │   │ Define  │ │ │
+  0       └───┤ Master  ├─┴─┤ Reproject individual files
+              │ WCS     │   │ (sequential, ~300-500 MB each)
+              └─────────┘   │
+                            └─ Save to disk, free memory
+                               Repeat 18 times
+
+Time      ├─────┼─────┼─────┼─────┼─────┼─────┼─────┼─────┼─────┤
+          0     1     2     3     4     5     6     7     8   9-15
+                              (minutes)
+                              
+Legend:
+  ─────── Normal processing
+  ┌─────┐ Memory usage
+
+================================================================================
+QUALITY CONTROL CHECKLIST
+================================================================================
+
+After running script, verify:
+
+□ STEP 1-2: Reprojection
+  □ Script output shows "Reprojecting each file to master WCS..."
+  □ Sees 18/18 files processed
+  □ No errors reported
+
+□ STEP 2: Saved Reprojected Files
+  □ Folder exists: 0p4m_B_2026-12-09/reprojected_individual/
+  □ Contains 18 files (file1_reproj.fits, file2_reproj.fits, ...)
+  □ Each file ~288 MB
+
+□ STEP 3-4: Combination
+  □ Script output shows "Sigma-clipping and combination..."
+  □ No errors reported
+  □ Shows successful combination of N files
+
+□ STEP 5: Final Output
+  □ File exists: stacked_image_sigma_clipped.fits (~288 MB)
+  □ File exists: stacked_image_median.fits (~288 MB)
+  □ Both have valid FITS headers with WCS info
+
+□ COORDINATE VERIFICATION
+  □ All reprojected files have same WCS (master frame)
+  □ Final stacked files have same WCS
+  □ No coordinate mismatches
+
+================================================================================
+NEXT STEPS AFTER RUNNING
+================================================================================
+
+1. INSPECT RESULTS
+   cd ~/work/teaching/2026_ObsTech/LCO/data/Palomar1/reduced/0p4m_B_2026-12-09/
+   
+   # View final combined image
+   fitsinfo stacked_image_sigma_clipped.fits
+   
+   # Check WCS headers
+   fitsheader stacked_image_sigma_clipped.fits | grep "^CRP\|^CRV\|^CD"
+
+2. OPTIONAL: INSPECT INDIVIDUAL REPROJECTED FILES
+   cd reprojected_individual/
+   
+   # View one file
+   fitsinfo elp0m414-sq31-20261209-0164-e91_reproj.fits
+   
+   # Verify all have same WCS
+   for f in *reproj.fits; do
+     echo "=== $f ==="
+     fitsheader "$f" | grep "^CRP\|^CRV" | head -4
+   done
+
+3. RUN V-BAND REDUCTION
+   cd ~/python/mikako/ObsTech/LCO_2026/
+   python3 reduce_Palomar1_V_band_split_v2.py
+
+4. COMPARE RESULTS
+   # View both B and V band final images
+   cd ~/work/teaching/2026_ObsTech/LCO/data/Palomar1/reduced/
+   ls -lh */stacked_image_sigma_clipped.fits
+   ls -lh */stacked_image_median.fits
+
+5. USE IN FURTHER ANALYSIS
+   # Files ready for photometry, alignment, or further processing
+   # All files share same WCS coordinate system
+
+================================================================================

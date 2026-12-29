@@ -1,0 +1,106 @@
+================================================================================
+QUICK START - Palomar1 Individual File Reprojection (v2)
+================================================================================
+
+RECOMMENDED SCRIPTS:
+  • reduce_Palomar1_B_band_split_v2.py  (B-band: 18 files, 1.5h exposure)
+  • reduce_Palomar1_V_band_split_v2.py  (V-band: 18 files, 9.0m exposure)
+
+RUN COMMANDS:
+  cd ~/python/mikako/ObsTech/LCO_2026/
+  python3 reduce_Palomar1_B_band_split_v2.py
+  python3 reduce_Palomar1_V_band_split_v2.py
+
+WHAT HAPPENS:
+  1. Script loads first file and defines MASTER WCS
+  2. Reprojects each of 18 files individually to master WCS
+  3. Saves each reprojected file to reprojected_individual/ folder
+  4. Reads all 18 reprojected files
+  5. Applies sigma-clipping (2-10 sigma) and median combination
+  6. Saves 2 final stacked images:
+     - stacked_image_sigma_clipped.fits
+     - stacked_image_median.fits
+
+EXPECTED RUNTIME:
+  B-band (1.5h exposure): ~10-15 minutes
+  V-band (9.0m exposure): ~10-15 minutes
+
+EXPECTED MEMORY:
+  Peak: ~6 GB (manageable on typical astronomy workstations)
+
+OUTPUT LOCATION:
+  /Users/mikako/work/teaching/2026_ObsTech/LCO/data/Palomar1/reduced/
+  
+  Structure:
+    0p4m_B_2026-12-09/
+      ├── [18 original FITS files]
+      ├── stacked_image_sigma_clipped.fits ← FINAL
+      ├── stacked_image_median.fits        ← FINAL
+      └── reprojected_individual/
+          ├── 18 individual _reproj.fits files
+
+    0p4m_V_2026-12-09/
+      ├── [18 original FITS files]
+      ├── stacked_image_sigma_clipped.fits ← FINAL
+      ├── stacked_image_median.fits        ← FINAL
+      └── reprojected_individual/
+          ├── 18 individual _reproj.fits files
+
+QUALITY CHECKS:
+  ✓ Script output shows each file being reprojected
+  ✓ reprojected_individual/ folder contains 18 files
+  ✓ stacked_image_*.fits files created successfully
+  ✓ No FITS header errors during save
+
+ADVANTAGES OVER PREVIOUS VERSION (v1):
+  ✓ Simpler workflow (sequential, not grouped)
+  ✓ Individual file inspection capability
+  ✓ Better quality control at each step
+  ✓ Easier to debug if something fails
+  ✓ All files have correct WCS coordinates
+  ✓ Same low memory usage (~6 GB peak)
+
+TROUBLESHOOTING:
+
+Problem: "Warning: First file not found"
+  → Check source files exist in:
+     /Users/mikako/work/teaching/2026_ObsTech/LCO/data/Palomar1/all_data/
+
+Problem: Script runs very slow
+  → Normal! 18 files × 20 seconds each ≈ 6 minutes of reprojection
+  → Plus 3-4 minutes for combination
+  → Total: 10-15 minutes is expected
+
+Problem: "No reprojected files could be read"
+  → Check reprojected_individual/ folder has files
+  → Check FITS file format is valid
+
+Problem: "Failed to define master WCS"
+  → First file may have corrupted header
+  → Verify file readability with fitsinfo command
+
+FILE SIZES:
+  Original file: ~288 MB
+  Reprojected file: ~288 MB (similar, different compression)
+  Final stacked image: ~288 MB
+  
+  Disk space needed:
+    - 18 original: 5.2 GB
+    - 18 reprojected: 5.2 GB
+    - 2 final stacked: 0.6 GB
+    Total: ~11 GB per band (21 GB for both B+V)
+
+NEXT STEPS:
+  1. Run script: python3 reduce_Palomar1_B_band_split_v2.py
+  2. Check output directory for results
+  3. Inspect final stacked images
+  4. Run V-band: python3 reduce_Palomar1_V_band_split_v2.py
+  5. Use stacked_image_*.fits files for further analysis
+
+DOCUMENTATION:
+  For detailed info, see:
+  - INDIVIDUAL_FILE_REPROJECTION_APPROACH.md (comprehensive)
+  - APPROACH_COMPARISON.txt (vs other methods)
+  - WCS_REPROJECTION_FIX.md (coordinate system details)
+
+================================================================================
