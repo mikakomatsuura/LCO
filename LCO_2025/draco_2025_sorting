@@ -1,0 +1,53 @@
+tar cvf 
+
+cd   /home/ug/px2155/LCO
+
+
+cp -r ../archive/HAT_P42 .
+
+cp -r ../archive/M79  .
+
+cp -r ../archive/NGC1365  .
+
+cp -r ../archive/NGC1433  .
+
+cp -r ../archive/NGC1904  .
+
+cp -r ../archive/NGC2360  .
+
+mkdir NGC2419
+cp -r ../archive/NGC2419/B   NGC2419/
+cp -r ../archive/NGC2419/B_archival/   NGC2419/
+cp -r ../archive/NGC2419/V   NGC2419/
+cp -r ../archive/NGC2419/V_archival/    NGC2419/
+
+cp -r ../archive/NGC2623  .
+
+cp -r ../archive/NGC2808  .
+
+cp -r ../archive/NGC2903  .
+
+cp -r ../archive/NGC3201   .
+
+cp -r ../archive/NGC3256   .
+
+cp -r ../archive/M96   .
+
+cp -r ../archive/NGC4039   .
+
+cp -r ../archive/NGC5195   .
+
+cp -r ../archive/NGC520   .
+
+cp -r ../archive/M3   .
+
+mkdir  NGC5904
+cp -r ../archive/NGC5904/M5_B_2m/   NGC5904/.
+cp -r ../archive/NGC5904/M5_V_2m/   NGC5904/.
+
+
+cp -r ../archive/NGC7552 .
+
+cp -r ../archive/TCrB   .
+
+cp -r ../archive/M45   .

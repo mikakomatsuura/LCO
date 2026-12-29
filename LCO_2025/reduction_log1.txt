@@ -1,0 +1,290 @@
+
+# =====  NGC 3201 B-band 2021 1.0m data===== 
+
+   # copy the data from Sarah's folder
+   cd /Users/mikako/work/teaching/2025_ObsTech/LCO/data/NGC3201/NGC3201_1m/B
+
+    dfits *fits | fitsort DATE-OBS EXPTIME FILTER
+
+# comparison  - can't read external hard disk; copy the data into  local disk 
+  ds9 \
+  /Users/mikako/work/teaching/2025_ObsTech/LCO/data/NGC3201/NGC3201_1m/B/stacked_image.fits -cmap bb   -scale mode 99.5 &
+
+  ds9 \
+ /Users/mikako/work/teaching/2025_ObsTech/LCO/data/NGC3201/NGC3201_Sarah/B/Bstack.fits  -cmap bb  -scale mode 99.5 &
+
+
+# =====  NGC 3201 B-band 2025 0.4m data===== 
+
+  cd /Users/mikako/work/teaching/2025_ObsTech/LCO/data/NGC3201/NGC3201_B_2025/
+
+  funpack *fz
+
+  dfits *fits | fitsort DATE-OBS EXPTIME FILTER
+
+  # e00 is the single file, while e91 is the binary with BPM, ERR etc
+
+  ds9 -scale 99 -cmap  bb  -zoom 8 *e00.fits &
+
+  rm *e00.fits
+  rm *e00.fits.fz
+
+
+  # comparison  - can't read external hard disk; copy the data into  local disk 
+  ds9 \
+  /Users/mikako/work/teaching/2025_ObsTech/LCO/data/NGC3201/NGC3201_B_0m4/stacked_image.fits -cmap bb   -scale mode 99.5 &
+
+  ds9 \
+ /Users/mikako/work/teaching/2025_ObsTech/LCO/data/NGC3201/NGC3201_Sarah/B/Bstack.fits  -cmap bb  -scale mode 99.5 &
+
+
+# =====  NGC 3201 V-band  1.0 m data ===== 
+
+  cd  /Users/mikako/work/teaching/2025_ObsTech/LCO/data/NGC3201/NGC3201_1m/V
+
+  dfits *fits | fitsort DATE-OBS EXPTIME FILTER
+
+ ds9 \
+  /Users/mikako/work/teaching/2025_ObsTech/LCO/data/NGC3201/NGC3201_1m/V/stacked_image.fits -cmap bb   -scale mode 99.5 &
+
+  ds9 \
+ /Users/mikako/work/teaching/2025_ObsTech/LCO/data/NGC3201/NGC3201_Sarah/V/Vstack.fits  -cmap bb  -scale mode 99.5 &
+
+
+# =====  NGC 3201 V-band  0.4 m data ===== 
+
+   cd /Users/mikako/work/teaching/2025_ObsTech/LCO/data/NGC3201/NGC3201_V_0m4
+
+   funpack *fz
+
+  dfits *fits | fitsort DATE-OBS EXPTIME FILTER
+
+  ds9 -scale 99 -cmap  bb  -zoom 8 *e91.fits &
+
+
+# =====  E3 V-band =====
+
+   cd /Users/mikako/work/teaching/2025_ObsTech/LCO/data/E3/V
+
+   funpack *fz
+   
+   dfits *fits | fitsort DATE-OBS EXPTIME FILTER
+
+   rm lsc*fits
+
+# =====  E3 B-band =====
+
+  cd /Users/mikako/work/teaching/2025_ObsTech/LCO/data/E3/V
+
+  funpack *fz
+
+  dfits *fits | fitsort DATE-OBS EXPTIME FILTER
+
+
+# ===== UBC 70 (COIN-Gaia 22) V-band & B-band =====
+
+  cd /Users/mikako/work/teaching/2025_ObsTech/LCO/data/UBC70
+
+  funpack *fz
+
+  dfits *fits | fitsort DATE-OBS EXPTIME FILTER
+
+
+  \rm *e00*
+   mv tfn0m436-sq33-20251217-0086-e91.fits tfn0m436-sq33-20251217-0087-e91.fits V
+   mkdir B
+   mv *fits B
+
+# ===== M82 ===== 
+
+  # 0.4 meter data from 2025 project
+  cd /Users/mikako/work/teaching/2025_ObsTech/LCO/data/M82
+
+  funpack *fz
+
+   dfits *fits | fitsort DATE-OBS EXPTIME FILTER
+
+  \rm *e00*
+  \rm *fz
+
+ # B-band data contain a lot of hot pixels, so that instead of
+ #  average,  it changed to median
+  
+ # archival 1meter data from 2024
+  /Users/mikako/work/teaching/2025_ObsTech/LCO/data/M82/1m
+
+  funpack *fz
+   dfits *fits | fitsort DATE-OBS EXPTIME FILTER
+
+
+# ===== HAT P 42 =====
+
+  cd /Users/mikako/work/teaching/2025_ObsTech/LCO/data/HAT_P42
+
+  funpack *fz
+  # first data were collapsed
+
+ dfits *fits | fitsort DATE-OBS EXPTIME FILTER
+
+
+
+# ===== NGC 2419 U-band =====
+
+  cd /Users/mikako/work/teaching/2025_ObsTech/LCO/data/NGC2419
+
+    funpack *fz
+  
+    dfits *fits | fitsort DATE-OBS EXPTIME FILTER
+
+ \rm *e00*
+  \rm *fz
+
+
+# ===== NGC 4039 =====
+
+   cd /Users/mikako/work/teaching/2025_ObsTech/LCO/data/NGC4039
+
+      funpack *fz
+
+   dfits *fits | fitsort DATE-OBS EXPTIME FILTER RA DEC
+
+lsc1m005-fa15-20251221-0228-e91.fits	2025-12-22T07:55:37.779	299.9990000	U       	12:01:53.0180	-18:53:01.759	
+lsc1m005-fa15-20251221-0229-e91.fits	2025-12-22T08:01:03.591	300.0020000	U       	12:01:53.0141	-18:53:01.785	
+lsc1m005-fa15-20251221-0230-e91.fits	2025-12-22T08:06:48.506	299.9990000	U       	12:01:54.1141	-18:29:09.077	
+lsc1m005-fa15-20251221-0231-e91.fits	2025-12-22T08:12:14.203	300.0020000	U       	12:01:54.1143	-18:29:09.082	
+lsc1m005-fa15-20251221-0232-e91.fits	2025-12-22T08:17:59.551	299.9980000	U       	12:01:54.9492	-18:05:16.443	
+lsc1m005-fa15-20251221-0233-e91.fits	2025-12-22T08:23:25.354	300.0020000	U       	12:01:54.9484	-18:05:16.473	
+
+  did I make a mistake in configuration?
+
+# ===== M79  =====
+
+  cd /Users/mikako/work/teaching/2025_ObsTech/LCO/data/M79
+
+    funpack *fz
+
+    dfits *fits | fitsort DATE-OBS EXPTIME FILTER RA DEC
+
+  \rm *e00*
+  \rm *fz
+
+# ===== NGC 2360  =====
+
+   cd /Users/mikako/work/teaching/2025_ObsTech/LCO/data/NGC2360
+
+      funpack *fz
+
+  dfits *fits | fitsort DATE-OBS EXPTIME FILTER RA DEC
+
+ \rm *e00*
+  \rm *fz
+
+# ===== M45  wrong data =====
+
+cd /Users/mikako/work/teaching/2025_ObsTech/LCO/data/M45/ip
+
+funpack
+
+  convert
+
+  kappa
+
+   fits2ndf   elp0m473-sq46-20260108-0187-e91.fits  image01.sdf
+   fits2ndf   elp0m473-sq46-20260108-0188-e91.fits  image02.sdf
+   fits2ndf   elp0m473-sq46-20260108-0189-e91.fits  image03.sdf
+   fits2ndf   elp0m473-sq46-20260108-0190-e91.fits  image04.sdf
+   fits2ndf   elp0m473-sq46-20260108-0191-e91.fits  image05.sdf
+   fits2ndf   elp0m473-sq46-20260108-0192-e91.fits  image06.sdf
+   fits2ndf   elp0m473-sq46-20260108-0193-e91.fits  image07.sdf
+   fits2ndf   elp0m473-sq46-20260108-0194-e91.fits  image08.sdf
+   fits2ndf   elp0m473-sq46-20260108-0195-e91.fits  image09.sdf
+   fits2ndf   elp0m473-sq46-20260108-0196-e91.fits  image10.sdf
+   fits2ndf   elp0m473-sq46-20260108-0197-e91.fits  image11.sdf
+   fits2ndf   elp0m473-sq46-20260108-0198-e91.fits  image12.sdf
+   fits2ndf   elp0m473-sq46-20260108-0199-e91.fits  image13.sdf
+   fits2ndf   elp0m473-sq46-20260108-0200-e91.fits  image14.sdf
+   fits2ndf   elp0m473-sq46-20260108-0201-e91.fits  image15.sdf
+   fits2ndf   elp0m473-sq46-20260108-0202-e91.fits  image16.sdf
+   fits2ndf   elp0m473-sq46-20260108-0203-e91.fits  image17.sdf
+   fits2ndf   elp0m473-sq46-20260108-0204-e91.fits  image18.sdf
+   fits2ndf   elp0m473-sq46-20260108-0205-e91.fits  image19.sdf
+
+
+   dfits *fits | fitsort RA DEC
+!!! The first file is collapsed   !!!
+
+ change alias to
+ alias /Users/mikako/opt/anaconda3/bin//python3
+
+then type spyder would work, without starting anaconda
+
+elp0m473-sq46-20260108-0187-e91.fits	03:54:15.2199	+23:00:52.267	
+elp0m473-sq46-20260108-0188-e91.fits	03:54:19.6407	+24:11:13.208	
+elp0m473-sq46-20260108-0189-e91.fits	03:54:19.6307	+24:11:13.489	
+elp0m473-sq46-20260108-0190-e91.fits	03:54:19.6355	+24:11:13.272	
+elp0m473-sq46-20260108-0191-e91.fits	03:54:19.6317	+24:11:15.547	
+elp0m473-sq46-20260108-0192-e91.fits	03:54:19.6395	+24:11:15.043	
+elp0m473-sq46-20260108-0193-e91.fits	03:54:19.6392	+24:11:14.994	
+elp0m473-sq46-20260108-0194-e91.fits	03:54:19.6512	+24:11:15.827	
+elp0m473-sq46-20260108-0195-e91.fits	03:54:19.6482	+24:11:15.260	
+elp0m473-sq46-20260108-0196-e91.fits	03:54:19.6380	+24:11:15.904	
+elp0m473-sq46-20260108-0197-e91.fits	03:54:24.1871	+25:21:34.736	
+elp0m473-sq46-20260108-0198-e91.fits	03:54:24.1901	+25:21:34.561	
+elp0m473-sq46-20260108-0199-e91.fits	03:54:24.3023	+25:21:32.294	
+elp0m473-sq46-20260108-0200-e91.fits	03:54:24.3285	+25:21:34.760	
+elp0m473-sq46-20260108-0201-e91.fits	03:54:24.3327	+25:21:34.617	
+elp0m473-sq46-20260108-0202-e91.fits	03:54:24.2302	+25:21:35.923	
+elp0m473-sq46-20260108-0203-e91.fits	03:54:24.2194	+25:21:37.145	
+elp0m473-sq46-20260108-0204-e91.fits	03:54:24.1600	+25:21:35.097	
+elp0m473-sq46-20260108-0205-e91.fits	03:54:24.2289	+25:21:35.068	
+
+
+
+
+
+
+   wcsmosaic
+
+wcsmosaic
+  IN - The input images /@  ip_stacked.sdf/ > image??.sdf
+  REF - The reference image /!/ > image01.sdf
+  LBND - Lower pixel index bounds for output image /[-188,1]/ >
+  [-4000,-4000]  
+  UBND - Upper pixel index bounds for output image /[9576,17751]/ > 
+  Using sincsinc binning kernel.
+  OUT - Output image > stack.sdf
+
+
+# ===== M45  ip new =====
+
+/Users/mikako/work/teaching/2025_ObsTech/LCO/data/M45/ip
+
+  convert
+
+  kappa
+
+  fits2ndf   stacked_image_region01.fits     stacked_image_region01.sdf
+  fits2ndf   stacked_image_region02.fits     stacked_image_region02.sdf
+  fits2ndf   stacked_image_region03.fits     stacked_image_region03.sdf
+  fits2ndf   stacked_image_region04.fits     stacked_image_region04.sdf
+  fits2ndf   stacked_image_region05.fits     stacked_image_region05.sdf
+  fits2ndf   stacked_image_region06.fits     stacked_image_region06.sdf
+  fits2ndf   stacked_image_region07.fits     stacked_image_region07.sdf
+  fits2ndf   stacked_image_region08.fits     stacked_image_region08.sdf
+  fits2ndf   stacked_image_region09.fits     stacked_image_region09.sdf
+
+
+!! need to change LBND and UBND
+wcsmosaic
+ IN - The input images /@stack.sdf/ > stacked_image_region0?.sdf
+REF - The reference image /!/ > stacked_image_region05.sdf
+LBND - Lower pixel index bounds for output image /[-8642,-5721]/ > 
+UBND - Upper pixel index bounds for output image /[18321,12454]/ > 
+  Using sincsinc binning kernel.
+OUT - Output image > stacked_image_mosaic.sdf
+
+!This one does not work
+ndf2fits  stacked_image_mosaic.sdf   stacked_image_mosaic.fits
+
+;===== montage ===== 
+http://montage.ipac.caltech.edu/docs/first_mosaic_tutorial.html
