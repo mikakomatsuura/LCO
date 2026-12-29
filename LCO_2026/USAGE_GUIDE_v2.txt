@@ -1,0 +1,299 @@
+================================================================================
+NGC 772 FITS DATA - USAGE GUIDE (Version 2: Human-Readable Filter Names)
+================================================================================
+
+LOCATION OF FILES:
+  Original (unsorted): /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/all_data/
+  Organized (sorted):  /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/
+
+NEW FEATURE: Filter directories now use human-readable names from FITS headers!
+  OLD: sorted/0.4m/kb23/2022-11-28/
+  NEW: sorted/0.4m/ip (kb23)/2022-11-28/
+
+PYTHON SCRIPTS:
+  Located in: /Users/mikako/python/mikako/ObsTech/LCO_2026/
+  - sortout_fits_files.py    (organize files with human-readable filters)
+  - query_sorted_fits.py     (search/browse files)
+
+================================================================================
+QUICK EXAMPLES
+================================================================================
+
+1. LIST ALL FILTERS FOR A TELESCOPE:
+   
+   ls /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/0.4m/
+   # Shows: B (kb23), V (kb23), gp (kb23), ip (kb23), rp (kb23), etc.
+
+2. FIND FILES WITH A SPECIFIC FILTER NAME:
+   
+   ls "/Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/0.4m/ip (kb23)/"*
+   # Lists all dates available for ip (kb23) filter
+
+3. LIST FILES FROM A SPECIFIC DATE AND FILTER:
+   
+   ls "/Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/0.4m/ip (kb23)/2022-11-28/"
+   # Shows all FITS files from that night
+
+4. FIND ALL B-BAND OBSERVATIONS FOR A TELESCOPE:
+   
+   find /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/0.4m -name "B (*)" -type d
+
+5. COUNT FILES IN A FILTER:
+   
+   find "/Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/0.4m/ip (kb23)" -name "*.fits" | wc -l
+
+6. COPY FILES FOR ANALYSIS:
+   
+   cp "/Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/0.4m/ip (kb23)"/*/\*.fits \
+      /path/to/your/analysis/
+
+================================================================================
+BASH COMMANDS
+================================================================================
+
+# Find all R-band (Red) observations:
+find /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted -name "R (*)" -type d
+
+# Count gp (g-prime) filter observations:
+find /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted -path "*gp (*)*" -name "*.fits" | wc -l
+
+# List all unique filters available:
+ls /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/0.4m/
+ls /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/1.0m/
+ls /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/2.0m/
+
+# Create analysis directory with files from multiple filters:
+mkdir analysis_B
+cp "/Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/0.4m/B ("{kb23,kb26,kb56,kb81,kb87,kb92,kb95,kb97,kb98})"/*/**.fits" analysis_B/
+
+================================================================================
+PYTHON EXAMPLES
+================================================================================
+
+# Read a single FITS file
+from astropy.io import fits
+
+fits_file = '/Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/0.4m/ip (kb23)/2022-11-28/coj0m403-kb23-20221128-0076-e91.fits'
+hdul = fits.open(fits_file)
+data = hdul[0].data
+header = hdul[0].header
+print(f"Filter from header: {header['FILTER']}")
+print(f"Image shape: {data.shape}")
+hdul.close()
+
+# Process all files in a directory
+import glob
+from astropy.io import fits
+
+fits_dir = '/Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/0.4m/ip (kb23)/2022-11-28/'
+files = glob.glob(fits_dir + '*.fits')
+
+for fits_file in sorted(files):
+    hdul = fits.open(fits_file)
+    print(f"File: {fits_file}")
+    print(f"Shape: {hdul[0].data.shape}")
+    print(f"Filter: {hdul[0].header.get('FILTER', 'UNKNOWN')}")
+    hdul.close()
+
+# Find all observations of a specific filter type
+import os
+telescope = "0.4m"
+filter_name = "ip"  # or "B", "V", "rp", "gp", etc.
+
+sorted_base = '/Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted'
+tel_path = os.path.join(sorted_base, telescope)
+
+for dir_name in os.listdir(tel_path):
+    if dir_name.startswith(filter_name + " ("):
+        filter_path = os.path.join(tel_path, dir_name)
+        dates = os.listdir(filter_path)
+        print(f"{dir_name}: {len(dates)} observation dates")
+
+# Multi-filter analysis
+from astropy.io import fits
+import numpy as np
+
+base = '/Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/0.4m'
+filters = ['B (kb23)', 'V (kb23)', 'ip (kb23)']
+
+for filter_dir in filters:
+    if os.path.exists(os.path.join(base, filter_dir)):
+        # Get dates for this filter
+        dates = os.listdir(os.path.join(base, filter_dir))
+        print(f"{filter_dir}: {len(dates)} unique dates")
+
+================================================================================
+FILE ORGANIZATION STRUCTURE
+================================================================================
+
+sorted/
+├── 0.4m/                              (135 files, 61 filters, 90 dates)
+│   ├── B (kb23)/                      # B-band Johnson filter
+│   │   ├── 2019-08-10/
+│   │   │   ├── tfn0m410-kb23-20190810-0154-e91.fits
+│   │   │   ├── tfn0m410-kb23-20190810-0155-e91.fits
+│   │   │   └── tfn0m410-kb23-20190810-0156-e91.fits
+│   │   └── ...
+│   ├── V (kb23)/                      # V-band Johnson filter
+│   ├── gp (kb23)/                     # g-prime SDSS filter
+│   ├── ip (kb23)/                     # i-prime SDSS filter
+│   ├── rp (kb23)/                     # r-prime SDSS filter
+│   └── ... (61 filters total)
+│
+├── 1.0m/                              (42 files, 21 filters, 35 dates)
+│   ├── B (fl04)/
+│   ├── B (fl11)/
+│   ├── B (fl12)/
+│   ├── B (fa04)/
+│   ├── R (fl04)/
+│   ├── R (fl11)/
+│   ├── R (fl12)/
+│   ├── rp (fa04)/
+│   ├── rp (fa08)/
+│   ├── rp (fa11)/
+│   ├── rp (fa12)/
+│   ├── rp (fa14)/
+│   ├── rp (fa15)/
+│   ├── rp (fa16)/
+│   └── ... (21 filters total)
+│
+└── 2.0m/                              (165 files, 16 filters, 121 dates)
+    ├── B (fs01)/
+    ├── B (fs02)/
+    ├── V (fs01)/
+    ├── V (fs02)/
+    ├── gp (ep04)/
+    ├── gp (ep06)/
+    ├── ip (ep03)/
+    ├── ip (ep08)/
+    ├── ip (fs01)/
+    ├── rp (ep02)/
+    ├── rp (ep07)/
+    ├── rp (fs01)/
+    ├── rp (fs02)/
+    ├── zs (ep05)/
+    ├── zs (ep09)/
+    └── zs (ep10)/
+
+================================================================================
+FILTER LEGEND
+================================================================================
+
+Standard Astronomical Filters:
+  B  - Blue / Johnson B-band (~440 nm)
+  V  - Visual / Johnson V-band (~550 nm)
+  R  - Red / Johnson R-band (~700 nm)
+  I  - Infrared / Johnson I-band (~900 nm)
+
+SDSS Sloan Filters:
+  gp - g-prime band (~475 nm)
+  rp - r-prime band (~622 nm)
+  ip - i-prime band (~763 nm)
+  zs - z-short band (~913 nm)
+
+Special:
+  air - Atmospheric/air filter
+
+Each filter directory includes the original filter code in parentheses
+for reference to raw FITS filenames and observing proposals.
+
+================================================================================
+TELESCOPE INFORMATION
+================================================================================
+
+0.4-meter Telescopes (135 files, 61 unique filters)
+  Filter Count: 61 (many same filter codes with different physical filters)
+  Observation Dates: 90 unique dates
+  Date Range: 2017-09-07 to 2024-12-22
+  Common Filters: B, V, gp, ip, rp, R, air
+  Sites: coj, cpt, elp, ogg, tfn
+
+1.0-meter Telescopes (42 files, 21 unique filters)
+  Filter Count: 21
+  Observation Dates: 35 unique dates
+  Date Range: 2016-10-04 to 2025-09-29
+  Common Filters: B, R, gp, rp, air
+  Sites: coj, lsc, tfn, elp
+
+2.0-meter Telescopes (165 files, 16 unique filters)
+  Filter Count: 16
+  Observation Dates: 121 unique dates
+  Date Range: 2018-01-10 to 2026-11-07
+  Common Filters: B, V, gp, ip, rp, zs
+  Sites: ogg, coj
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Q: Can I copy the symlinks?
+A: Yes! Symlinks work fine when copied. The original files remain linked.
+
+Q: Why do some filters have the same code but different names?
+A: Different physical filters can be in the same filter wheel slot (kb23).
+   The human name (B, V, ip, etc.) from FITS headers shows the actual
+   observed filter. The code (kb23) refers to the physical location.
+
+Q: Can I modify files in sorted/?
+A: Changes affect original files (they're symlinked). Copy actual files
+   if you need to work independently.
+
+Q: How do I find observations from a specific night?
+A: Use the date directory:
+   ls /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted/{0.4m,1.0m,2.0m}/*/{YYYY-MM-DD}/
+
+Q: How do I see all B-band observations?
+A: Look for all "B (" directories:
+   find /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/sorted -name "B (*)" -type d
+
+Q: Can I add new files?
+A: Add to all_data/, then run sortout_fits_files.py to reorganize.
+
+================================================================================
+RECOMMENDED WORKFLOWS
+================================================================================
+
+FOR MULTI-FILTER PHOTOMETRY:
+  1. Find a specific night and all available filters
+  2. Access each filter's directory for that date
+  3. Process files with same exposure conditions
+
+FOR TIME-SERIES ANALYSIS:
+  1. Choose telescope and filter combination (e.g., "0.4m/B (kb23)")
+  2. Find all observation dates
+  3. Process chronologically
+
+FOR FILTER COMPARISON:
+  1. Choose telescope (0.4m, 1.0m, or 2.0m)
+  2. Access multiple filter directories (B, V, gp, etc.)
+  3. Compare observations from same night or similar dates
+
+FOR INSTRUMENTAL COMPARISON:
+  1. Find same target observed with same filter on different telescopes
+  2. Compare data quality and sensitivity
+  3. Analyze systematic differences
+
+================================================================================
+DOCUMENTATION FILES
+================================================================================
+
+Main Documentation:
+  README.md                        - Comprehensive user guide
+  ORGANIZATION_SUMMARY_v2.txt      - Updated with human-readable filters
+  ORGANIZATION_REPORT.txt          - Detailed statistics
+  USAGE_GUIDE_v2.txt              - This file
+
+Located in: /Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC772/
+
+================================================================================
+QUESTIONS?
+================================================================================
+
+Refer to documentation files in the NGC772 directory or examine the
+sortout_fits_files.py script to understand the organization method.
+
+For specific filter information, check the FITS headers:
+  from astropy.io import fits
+  hdul = fits.open('your_file.fits')
+  print(hdul[0].header)
+

@@ -12,8 +12,8 @@ from collections import defaultdict
 from astropy.io import fits
 
 # Source and destination directories
-source_dir = '/Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC2207/all_data/'
-dest_base = '/Users/mikako/work/teaching/2026_ObsTech/LCO/data/NGC2207/sorted/'
+source_dir = '/Users/mikako/work/teaching/2026_ObsTech/LCO/data/M109/all_data/'
+dest_base = '/Users/mikako/work/teaching/2026_ObsTech/LCO/data/M109/sorted/'
 
 # FITS filename pattern: {site}{aperture}-{filter_code}-{date}-{sequence}-e91.fits[.fz]
 # Example: coj0m403-kb23-20221128-0076-e91.fits or coj0m403-kb23-20221128-0076-e91.fits.fz
@@ -116,7 +116,7 @@ def format_exposure_time(seconds):
 
 def write_detailed_index(file_tree):
     """Write DETAILED_INDEX.txt organized by human-readable filter name with exposure times."""
-    # Write to parent directory (NGC2207) not sorted/
+    # Write to parent directory (M109) not sorted/
     parent_dir = os.path.dirname(dest_base.rstrip('/'))
     index_path = os.path.join(parent_dir, 'DETAILED_INDEX.txt')
     
@@ -148,7 +148,7 @@ def write_detailed_index(file_tree):
         f.write("=" * 90 + "\n")
         f.write("FITS DATA DETAILED INDEX BY FILTER\n")
         f.write("=" * 90 + "\n")
-        f.write("Target: NGC 2207 observations\n")
+        f.write("Target: M109 observations\n")
         f.write("Format: Human-Readable Filter (grouped by filter type, with filter codes shown)\n")
         f.write("=" * 90 + "\n\n")
         
